@@ -24,76 +24,77 @@
 :root{color-scheme:dark;--bg:#7a0d14;--bg2:#5c0910;--ink:#fff;--mute:rgba(255,255,255,.62);--gold:#f2c14e;--line:rgba(255,255,255,.22);--soft:rgba(255,255,255,.09)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#9a1520 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100dvh;position:relative}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#9a1520 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:21px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100dvh;position:relative}
 button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2.5px solid var(--gold);outline-offset:4px}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .snow span{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(30px,105vh)}}
-.top{position:relative;z-index:1;flex:none;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0}
-.top h1{margin:0;font:700 clamp(34px,7vw,46px)/1 "Mountains of Christmas",Fredoka,serif;letter-spacing:.5px}
+@keyframes fall{to{transform:translate(37.5px,105vh)}}
+.top{position:relative;z-index:1;flex:none;text-align:center;padding:max(17.5px,env(safe-area-inset-top)) 20px 0}
+.top h1{margin:0;font:700 clamp(42.5px,8.75vw,57.5px)/1 "Mountains of Christmas",Fredoka,serif;letter-spacing:.5px}
 .top h1 b{color:var(--gold);font-weight:700}
-.top p{margin:2px 0 0;font-size:14px;color:var(--mute)}
-.tools{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(2vw,8px);display:flex;gap:4px}
-.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;opacity:.75}
+.top p{margin:2.5px 0 0;font-size:17.5px;color:var(--mute)}
+.tools{position:absolute;top:max(12.5px,env(safe-area-inset-top));right:max(2vw,10px);display:flex;gap:5px}
+.ib{width:55px;height:55px;border-radius:50%;border:0;background:none;display:grid;place-items:center;opacity:.75}
 .ib:hover{opacity:1;background:var(--soft)}
-.ib svg{width:20px;height:20px}
+.ib svg{width:25px;height:25px}
 .ib[aria-pressed=false]{opacity:.4}
 .lights{display:block;width:100%;height:34px;margin-top:6px}
 .lights circle{animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
-#log{position:relative;z-index:1;flex:1;overflow-y:auto;padding:8px 18px 12px;scroll-behavior:smooth;scrollbar-width:none}
-.col{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.hero{text-align:center;padding:18px 0 4px}
-.hero svg{width:54px;height:54px;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(242,193,78,.6))}
-.hero h2{margin:0;font-size:22px;font-weight:500}
+#log{position:relative;z-index:1;flex:1;overflow-y:auto;padding:10px 22.5px 15px;scroll-behavior:smooth;scrollbar-width:none}
+.col{max-width:775px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.hero{text-align:center;padding:22.5px 0 5px}
+.hero svg{width:67.5px;height:67.5px;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 17.5px rgba(242,193,78,.6))}
+.hero h2{margin:0;font-size:27.5px;font-weight:500}
 .msg{display:flex}
 .b{max-width:88%;white-space:pre-line}
-.msg:not(.me) .b{padding-left:14px;border-left:2px solid var(--gold)}
+.msg:not(.me) .b{padding-left:17.5px;border-left:2.5px solid var(--gold)}
 .me{justify-content:flex-end}
-.me .b{background:#fff;color:var(--bg);border-radius:20px 20px 6px 20px;padding:8px 16px;font-weight:500}
-.dots{display:inline-flex;gap:6px;padding:8px 0}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:bop 1s infinite}
+.me .b{background:#fff;color:var(--bg);border-radius:25px 25px 7.5px 25px;padding:10px 20px;font-weight:500}
+.dots{display:inline-flex;gap:7.5px;padding:10px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:bop 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes bop{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
-.card{white-space:normal;margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.card h3{margin:0;font:700 26px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
-.stars{color:var(--gold);letter-spacing:2px;white-space:nowrap}
+.card{white-space:normal;margin-top:12.5px;display:flex;align-items:baseline;gap:12.5px;flex-wrap:wrap}
+.card h3{margin:0;font:700 32.5px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:2.5px;white-space:nowrap}
 .card .row{flex-basis:100%;display:none}
 .meter{display:none}
-.ok{font-size:14px;color:var(--mute)}
-.big{white-space:nowrap;font-size:clamp(24px,7vw,38px);font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;display:block;margin:8px 0 2px;overflow-x:auto;text-shadow:0 0 18px rgba(242,193,78,.35)}
-.cap{font-size:14px;color:var(--mute)}
-.composer{position:relative;z-index:1;flex:none;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
-.composer>*{max-width:620px;margin-left:auto;margin-right:auto}
-.names{margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.chips{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{flex:none;background:none;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;font-size:16px}
+.ok{font-size:17.5px;color:var(--mute)}
+.big{white-space:nowrap;font-size:clamp(30px,8.75vw,47.5px);font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;display:block;margin:10px 0 2.5px;overflow-x:auto;text-shadow:0 0 22.5px rgba(242,193,78,.35)}
+.cap{font-size:17.5px;color:var(--mute)}
+.composer{position:relative;z-index:1;flex:none;padding:12.5px 20px max(15px,env(safe-area-inset-bottom))}
+.composer>*{max-width:775px;margin-left:auto;margin-right:auto}
+.names{margin-bottom:12.5px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips{margin-bottom:12.5px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{flex:none;background:none;border:2px solid var(--line);border-radius:1249px;min-height:55px;padding:0 20px;font-size:20px}
 .chip:hover{border-color:#fff}
 .chip.n{border-color:var(--gold);color:#fff;font-weight:500;background:rgba(242,193,78,.1)}
 .chip.n:hover{background:var(--gold);color:var(--bg)}
 .chip.ed{border-style:dashed;color:var(--mute);border-color:var(--line)}
-.chips .chip{color:var(--mute);font-size:15px}
+.chips .chip{color:var(--mute);font-size:19px}
 .names:has(.chip:disabled),.chips:has(.chip:disabled){opacity:.5}
-form{display:flex;gap:8px}
-form input{flex:1;font:inherit;font-size:16px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:#fff;padding:0 18px}
+form{display:flex;gap:10px}
+form input{flex:1;font:inherit;font-size:20px;min-height:57.5px;border-radius:1249px;border:2px solid var(--line);background:var(--soft);color:#fff;padding:0 22.5px}
 form input::placeholder{color:var(--mute)}
-form button{min-height:46px;width:46px;border-radius:50%;border:0;background:var(--gold);color:var(--bg);display:grid;place-items:center}
-form button svg{width:20px;height:20px}
+form button{min-height:57.5px;width:57.5px;border-radius:50%;border:0;background:var(--gold);color:var(--bg);display:grid;place-items:center}
+form button svg{width:25px;height:25px}
 form button:disabled{opacity:.5}
-dialog{border:0;border-radius:20px;padding:22px;width:min(420px,92vw);background:var(--bg);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog{border:0;border-radius:25px;padding:27.5px;width:min(525px,92vw);background:var(--bg);color:#fff;box-shadow:0 25px 75px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(20,0,0,.6)}
-dialog h2{margin:0;font:700 30px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
-dialog p{margin:6px 0 14px;font-size:14px;color:var(--mute)}
-.nl{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.nl li{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding-left:14px}
-.nl button{border:0;background:none;color:var(--mute);min-width:40px;min-height:40px;font-size:20px;line-height:1;border-radius:50%}
+dialog h2{margin:0;font:700 37.5px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
+dialog p{margin:7.5px 0 17.5px;font-size:17.5px;color:var(--mute)}
+.nl{list-style:none;margin:0 0 15px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.nl li{display:flex;align-items:center;border:2px solid var(--line);border-radius:1249px;padding-left:17.5px}
+.nl button{border:0;background:none;color:var(--mute);min-width:50px;min-height:50px;font-size:25px;line-height:1;border-radius:50%}
 .nl button:hover{color:#fff}
-.add{display:flex;gap:8px}
-.add input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:#fff;padding:0 16px}
-.add button,.da button{min-height:44px;border-radius:999px;border:0;background:var(--gold);color:var(--bg);padding:0 18px;font-weight:500;width:auto}
-.da{display:flex;justify-content:space-between;margin-top:16px}
-.da .ghost{background:none;color:var(--mute);border:1.5px solid var(--line)}
+.add{display:flex;gap:10px}
+.add input{flex:1;font:inherit;font-size:20px;min-height:55px;border-radius:1249px;border:2px solid var(--line);background:var(--soft);color:#fff;padding:0 20px}
+.add button,.da button{min-height:55px;border-radius:1249px;border:0;background:var(--gold);color:var(--bg);padding:0 22.5px;font-weight:500;width:auto}
+.da{display:flex;justify-content:space-between;margin-top:20px}
+.da .ghost{background:none;color:var(--mute);border:2px solid var(--line)}
+@media(max-width:520px){.top{text-align:left;padding-left:22px}.top h1{padding-right:120px}}
 @media(min-width:700px){.chips{flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.snow,.lights circle{animation:none}.snow{display:none}.dots i{animation:none}#log{scroll-behavior:auto}}
 </style>
