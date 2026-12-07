@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TomteGPT</title>
+<meta name="claude:search" content="A playful Swedish chat page where Santa asks questions to a pretend AI assistant called TomteGPT, which answers with scripted, prerecorded replies and a typing animation. Tap a child's name to hear the assistant confirm they have been nice, or ask how many children are left to visit and get an enormous ticking number. Minimal deep red Christmas night look with falling snow, a twinkling string of lights and optional read-aloud in Swedish.">
+<meta name="theme-color" content="#7a0d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TomteGPT">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, cosy, a bit of magic: Tomten's AI helper on julafton.
+   IDEA: a chat on a deep red Christmas night, under a string of lights.
+   PICTURE: the twinkling light string, falling snow over the whole page, a gold star.
+   COLOUR and TYPE: one deep tomte red everywhere, white text, gold accent; Mountains of Christmas for the name, Fredoka for the rest.
+   LAYOUT: one narrow centred column, no boxes; names always visible at the bottom. */
+:root{color-scheme:dark;--bg:#7a0d14;--bg2:#5c0910;--ink:#fff;--mute:rgba(255,255,255,.62);--gold:#f2c14e;--line:rgba(255,255,255,.22);--soft:rgba(255,255,255,.09)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#9a1520 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100dvh;position:relative}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.snow span{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.top{position:relative;z-index:1;flex:none;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.top h1{margin:0;font:700 clamp(34px,7vw,46px)/1 "Mountains of Christmas",Fredoka,serif;letter-spacing:.5px}
+.top h1 b{color:var(--gold);font-weight:700}
+.top p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tools{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(2vw,8px);display:flex;gap:4px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;opacity:.75}
+.ib:hover{opacity:1;background:var(--soft)}
+.ib svg{width:20px;height:20px}
+.ib[aria-pressed=false]{opacity:.4}
+.lights{display:block;width:100%;height:34px;margin-top:6px}
+.lights circle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+#log{position:relative;z-index:1;flex:1;overflow-y:auto;padding:8px 18px 12px;scroll-behavior:smooth;scrollbar-width:none}
+.col{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hero{text-align:center;padding:18px 0 4px}
+.hero svg{width:54px;height:54px;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(242,193,78,.6))}
+.hero h2{margin:0;font-size:22px;font-weight:500}
+.msg{display:flex}
+.b{max-width:88%;white-space:pre-line}
+.msg:not(.me) .b{padding-left:14px;border-left:2px solid var(--gold)}
+.me{justify-content:flex-end}
+.me .b{background:#fff;color:var(--bg);border-radius:20px 20px 6px 20px;padding:8px 16px;font-weight:500}
+.dots{display:inline-flex;gap:6px;padding:8px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:bop 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bop{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.card{white-space:normal;margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h3{margin:0;font:700 26px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:2px;white-space:nowrap}
+.card .row{flex-basis:100%;display:none}
+.meter{display:none}
+.ok{font-size:14px;color:var(--mute)}
+.big{white-space:nowrap;font-size:clamp(24px,7vw,38px);font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;display:block;margin:8px 0 2px;overflow-x:auto;text-shadow:0 0 18px rgba(242,193,78,.35)}
+.cap{font-size:14px;color:var(--mute)}
+.composer{position:relative;z-index:1;flex:none;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+.composer>*{max-width:620px;margin-left:auto;margin-right:auto}
+.names{margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{flex:none;background:none;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;font-size:16px}
+.chip:hover{border-color:#fff}
+.chip.n{border-color:var(--gold);color:#fff;font-weight:500;background:rgba(242,193,78,.1)}
+.chip.n:hover{background:var(--gold);color:var(--bg)}
+.chip.ed{border-style:dashed;color:var(--mute);border-color:var(--line)}
+.chips .chip{color:var(--mute);font-size:15px}
+.names:has(.chip:disabled),.chips:has(.chip:disabled){opacity:.5}
+form{display:flex;gap:8px}
+form input{flex:1;font:inherit;font-size:16px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:#fff;padding:0 18px}
+form input::placeholder{color:var(--mute)}
+form button{min-height:46px;width:46px;border-radius:50%;border:0;background:var(--gold);color:var(--bg);display:grid;place-items:center}
+form button svg{width:20px;height:20px}
+form button:disabled{opacity:.5}
+dialog{border:0;border-radius:20px;padding:22px;width:min(420px,92vw);background:var(--bg);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,0,0,.6)}
+dialog h2{margin:0;font:700 30px/1 "Mountains of Christmas",Fredoka,serif;color:var(--gold)}
+dialog p{margin:6px 0 14px;font-size:14px;color:var(--mute)}
+.nl{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nl li{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding-left:14px}
+.nl button{border:0;background:none;color:var(--mute);min-width:40px;min-height:40px;font-size:20px;line-height:1;border-radius:50%}
+.nl button:hover{color:#fff}
+.add{display:flex;gap:8px}
+.add input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:#fff;padding:0 16px}
+.add button,.da button{min-height:44px;border-radius:999px;border:0;background:var(--gold);color:var(--bg);padding:0 18px;font-weight:500;width:auto}
+.da{display:flex;justify-content:space-between;margin-top:16px}
+.da .ghost{background:none;color:var(--mute);border:1.5px solid var(--line)}
+@media(min-width:700px){.chips{flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.snow,.lights circle{animation:none}.snow{display:none}.dots i{animation:none}#log{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l13 31 33 3-25 22 8 33-29-18-29 18 8-33L4 38l33-3z" fill="#f2c14e"/></symbol>
+  </defs>
+</svg>
+<div class="snow" id="snow"></div>
+
+<header class="top">
+  <h1>Tomte<b>GPT</b></h1>
+  <p>Tomtens personliga assistent</p>
+  <div class="tools">
+    <button class="ib" id="tts" aria-pressed="true" title="Läs upp svaren" aria-label="Uppläsning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      <span id="ttsl" hidden></span>
+    </button>
+    <button class="ib" id="edit" title="Ändra namnen" aria-label="Ändra namnen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
+    </button>
+  </div>
+  <svg class="lights" id="lights" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+
+<main id="log" aria-live="polite">
+  <div class="col" id="col">
+    <section class="hero">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+      <h2>God jul, Tomten!</h2>
+    </section>
+  </div>
+</main>
+
+<div class="composer">
+  <div class="names" id="names" aria-label="Barn"></div>
+  <div class="chips" id="chips"></div>
+  <form id="f" autocomplete="off">
+    <input id="q" placeholder="Fråga TomteGPT…" aria-label="Fråga TomteGPT">
+    <button id="send" aria-label="Skicka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+</div>
+
+<dialog id="dlg">
+  <h2>Den Stora Listan</h2>
+  <p>Barnen som är på plats. De syns som knappar längst ner.</p>
+  <ul class="nl" id="nl"></ul>
+  <form class="add" id="addf"><input id="addn" placeholder="Lägg till ett namn" aria-label="Nytt namn" maxlength="30"><button>Lägg till</button></form>
+  <div class="da"><button class="ghost" id="reset" type="button">Återställ</button><button id="close" type="button">Klar</button></div>
+</dialog>
+
+<script>
+{
+const DEF=['Elsa','Alva','Wilma','Astrid','Maja','Selma','Hugo','Liam','Noah','Olle'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let names=store.get('tomte-names',DEF.slice());
+let sound=store.get('tomte-sound',true);
+let busy=false, mode='main';
+const col=$('#col'), log=$('#log'), chipsEl=$('#chips'), namesEl=$('#names');
+
+/* snow */
+const sn=$('#snow');
+sn.innerHTML=Array.from({length:40},()=>{const z=rnd(2,6).toFixed(1),d=rnd(8,18).toFixed(1);return `<span style="left:${rnd(-5,100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${rnd(.25,.8).toFixed(2)};animation-duration:${d}s;animation-delay:-${rnd(0,d).toFixed(1)}s"></span>`}).join('');
+/* light string */
+const lt=$('#lights');const drawLights=()=>{const W=lt.clientWidth||600,n=Math.max(8,Math.round(W/46)),C=['#f2c14e','#4fbf7f','#ffffff','#ff6b6b','#7fc8ff'];let h=`<path d="M0 6 ${Array.from({length:n},(_,i)=>`Q${(i+.5)*W/n} 22 ${(i+1)*W/n} 6`).join(' ')}" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/>`;for(let i=0;i<n;i++){const x=(i+.5)*W/n,c=C[i%C.length];h+=`<rect x="${x-2.5}" y="12" width="5" height="5" rx="1" fill="#2a2a2a"/><circle cx="${x}" cy="22" r="5" fill="${c}" style="animation-delay:-${(i*0.37%2.4).toFixed(2)}s;filter:drop-shadow(0 0 4px ${c})"/>`}lt.setAttribute('viewBox',`0 0 ${W} 34`);lt.innerHTML=h};const lro=new ResizeObserver(drawLights);lro.observe(lt);
+
+/* speech */
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^sv/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+/* iOS needs speech started from a tap once */
+document.addEventListener('pointerdown',function un(){document.removeEventListener('pointerdown',un);try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}});
+function speak(t){
+  if(!sound||!('speechSynthesis' in window))return;
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';if(voice)u.voice=voice;u.rate=1;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}
+}
+function paintSound(){$('#tts').setAttribute('aria-pressed',sound);$('#wave').style.display=sound?'':'none'}
+$('#tts').onclick=()=>{sound=!sound;store.set('tomte-sound',sound);paintSound();if(!sound)try{speechSynthesis.cancel()}catch(e){}};
+paintSound();
+
+/* chat */
+const down=()=>{log.scrollTop=log.scrollHeight};
+function me(t){
+  col.insertAdjacentHTML('beforeend',`<div class="msg me"><div class="b">${esc(t)}</div></div>`);down();
+}
+async function say(text,{html='',voice:spoken=text,think=[700,1300]}={}){
+  col.insertAdjacentHTML('beforeend',`<div class="msg"><div class="b"><span class="dots" aria-label="TomteGPT skriver"><i></i><i></i><i></i></span></div></div>`);
+  const b=col.lastElementChild.querySelector('.b');down();
+  await wait(rnd(...think));
+  b.textContent='';speak(spoken);
+  const words=text.split(/(\s+)/);let out='';
+  for(const w of words){out+=w;b.textContent=out;down();if(w.trim())await wait(rnd(28,70))}
+  if(html){b.insertAdjacentHTML('beforeend',html);down();await wait(60);b.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%')}
+  return b;
+}
+async function run(fn){
+  if(busy)return;busy=true;renderChips();
+  try{await fn()}finally{busy=false;renderChips();}
+}
+
+/* scripted answers */
+const NICE=[
+  n=>`Ja, Tomten! ${n} står på snälla listan, och med guldstjärna. ${n} har hjälpt till hemma, delat med sig av godiset och varit en riktigt god kompis i år. Min rekommendation: extra fina paket.`,
+  n=>`Analysen är klar. ${n} har varit jättesnäll i år! Nissarna i verkstaden nämner ${n} i nästan varje rapport, och Rudolf har markerat ${n} som favorit. Säg inte det till de andra renarna.`,
+  n=>`Jag har kontrollerat 365 dagar av data om ${n}. Resultat: snäll, snäll och ännu snällare. ${n} har kramat, städat lite grann och sagt förlåt när det behövdes. Det är precis så snälla barn gör.`,
+  n=>`Tomten, du kommer att bli glad nu. ${n} har varit en riktigt god vän till andra i år. Jag har redan bett nissarna slå in ${/[sxz]$/i.test(n)?n:n+'s'} paket extra noga.`,
+  n=>`Bekräftat! ${n} är inte bara på snälla listan, ${n} ligger nästan högst upp. Mor Tomtegumma blev så glad att hon bakade en extra plåt pepparkakor.`
+];
+const PERK=['Delar med sig','Hjälper till hemma','Snäll mot syskon','Äter (nästan) upp maten','Kramar mycket','Säger tack','Städar rummet ibland','Snäll mot djur','Borstar tänderna'];
+let ni=Math.floor(Math.random()*NICE.length);
+
+let left=7482915306228104n;
+const fmt=v=>v.toLocaleString('sv-SE');
+setInterval(()=>{left-=BigInt(Math.floor(rnd(3,40)));document.querySelectorAll('.tick').forEach(e=>e.textContent=fmt(left))},90);
+
+const askNice=()=>run(async()=>{
+  me('Finns det några snälla barn här?');
+  await say('Ja, Tomten! Jag har skannat rummet och hittat flera barn i Den Stora Listan. Tryck på ett namn så berättar jag hur barnet har varit i år.');
+  mode='names';
+});
+const answerName=(n,shown=n)=>run(async()=>{
+  mode='main';me(shown===n?`Hur har ${n} varit i år?`:shown);
+  await say(`Söker efter ${n} i Den Stora Listan…`,{think:[500,900]});
+  ni=(ni+1)%NICE.length;
+  const score=Math.floor(rnd(94,100)), perks=[...PERK].sort(()=>Math.random()-.5).slice(0,2);
+  const card=`<div class="card"><h3>${esc(n)}</h3><span class="stars" aria-label="Fem stjärnor">★★★★★</span><span class="ok">${score} % snäll</span></div>`;
+  await say(NICE[ni](n),{html:card,think:[1400,2200]});
+});
+const askCount=()=>run(async()=>{
+  me('Hur många barn finns det kvar att besöka?');
+  await say('Räknar… Det här kan ta en liten stund, det är många skorstenar.',{think:[500,900]});
+  await say('Tomten, du har exakt så här många barn kvar att besöka:',{
+    html:`<span class="big tick">${fmt(left)}</span><span class="cap">Ungefär sju triljoner, och siffran ändras hela tiden.</span>\n\nMed nuvarande renhastighet blir du klar strax före gryningen. Min rekommendation: lite mindre glögg mellan husen.`,
+    voice:'Tomten, du har ungefär sju triljoner fyrahundraåttiotvå biljarder barn kvar att besöka. Med nuvarande renhastighet blir du klar strax före gryningen. Min rekommendation: lite mindre glögg mellan husen.',
+    think:[1500,2300]});
+});
+const askReindeer=()=>run(async()=>{
+  me('Hur mår renarna?');
+  await say(pick(['Statusrapport: alla renar mår toppen. Rudolfs nos lyser på 100 %, Komet har fått nya skor och Blixten har lovat att inte landa på fler växthus i år.','Renarna är lite trötta efter veckans provflygningar, Tomten. Med lite mossa och en god natts sömn är de redo för julafton.']));
+});
+const FALL=['Det där finns tyvärr inte i min julträningsdata, Tomten. Fråga mig gärna om de snälla barnen istället!','Bra fråga, Tomten! Nissarna håller på att slå upp svaret i den stora boken.','Jag är osäker på det, men en sak vet jag: det är inte långt kvar till julafton.','Ursäkta, Tomten, min processor blev distraherad av en pepparkaka. Kan du fråga på ett annat sätt?'];
+const free=t=>{
+  const s=t.toLowerCase(), hit=names.find(n=>s.includes(n.toLowerCase()));
+  if(mode==='names'&&t.trim().length<=30&&!/\?/.test(t))return answerName(hit||t.trim(),t.trim());
+  if(hit&&/snäll|lista|varit/.test(s))return answerName(hit,t);
+  if(/snäll/.test(s))return askNice();
+  if(/hur många|kvar|antal/.test(s))return askCount();
+  if(/ren|rudolf/.test(s))return askReindeer();
+  return run(async()=>{me(t);await say(pick(FALL))});
+};
+
+/* chips */
+function renderChips(){
+  const dis=busy?' disabled':'';
+  namesEl.innerHTML=names.map((n,i)=>`<button class="chip n" data-n="${i}"${dis}>${esc(n)}</button>`).join('');
+  chipsEl.innerHTML=`<button class="chip" data-a="nice"${dis} title="Finns det några snälla barn här?">Snälla</button><button class="chip" data-a="count"${dis} title="Hur många barn finns det kvar att besöka?">Kvar</button><button class="chip" data-a="ren"${dis} title="Hur mår renarna?">Renarna</button>`;
+  $('#send').disabled=busy;
+}
+namesEl.onclick=chipsEl.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='edit')return $('#edit').click();if(busy)return;
+  if(b.dataset.n!=null)return answerName(names[+b.dataset.n]);
+  ({nice:askNice,count:askCount,ren:askReindeer,edit:()=>$('#edit').click()})[b.dataset.a]();
+};
+$('#f').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v||busy)return;$('#q').value='';free(v)};
+
+/* name editor */
+const dlg=$('#dlg');
+function renderNames(){
+  $('#nl').innerHTML=names.map((n,i)=>`<li>${esc(n)}<button data-i="${i}" aria-label="Ta bort ${esc(n)}">×</button></li>`).join('')||'<li style="padding:8px 14px">Listan är tom. Lägg till ett namn!</li>';
+}
+const saveNames=()=>{store.set('tomte-names',names);renderNames();renderChips()};
+$('#edit').onclick=()=>{renderNames();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('#close').onclick=()=>dlg.close();
+$('#nl').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;names.splice(+b.dataset.i,1);saveNames()};
+$('#addf').onsubmit=e=>{e.preventDefault();const v=$('#addn').value.trim();if(!v)return;if(!names.some(n=>n.toLowerCase()===v.toLowerCase()))names.push(v);$('#addn').value='';saveNames();$('#addn').focus()};
+$('#reset').onclick=()=>{names=DEF.slice();saveNames()};
+
+renderChips();
+setTimeout(()=>run(()=>say('God kväll, Tomten! TomteGPT är redo. Vad kan jag hjälpa dig med?',{think:[600,900]})),400);
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
